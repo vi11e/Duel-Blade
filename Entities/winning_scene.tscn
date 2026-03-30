@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3 uid="uid://bp5ju8s74p7sk"]
+
+[ext_resource type="Script" uid="uid://d5ije48i1jyk" path="res://Entities/winning_scene.gd" id="1_f3w5w"]
+[ext_resource type="Texture2D" uid="uid://m4e5lpo4stgf" path="res://icon.svg" id="1_n1id3"]
+[ext_resource type="Script" uid="uid://s03y6n8o6pjf" path="res://Entities/replay.gd" id="2_f3w5w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_iri30"]
+font_size = 90
+font_color = Color(0.0027517392, 0.0051928572, 0.01425467, 1)
+
+[node name="WinningScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_f3w5w")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_n1id3")
+stretch_mode = 1
+
+[node name="Label" type="Label" parent="TextureRect"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.5
+offset_top = -24.5
+offset_right = 120.5
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Player %s wins!
+Any last words Player %s?"
+label_settings = SubResource("LabelSettings_iri30")
+
+[node name="Replay" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = 164.0
+offset_right = 120.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "MAIN MENU"
+script = ExtResource("2_f3w5w")
+
+[connection signal="pressed" from="Replay" to="Replay" method="_on_pressed"]

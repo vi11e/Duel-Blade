@@ -1,0 +1,194 @@
+[gd_scene load_steps=31 format=3 uid="uid://bsuaiuj2fx4dr"]
+
+[ext_resource type="Script" uid="uid://g3q2n3c3a8bf" path="res://Entities/Player/player.gd" id="1_3uyv8"]
+[ext_resource type="Script" uid="uid://dxfmgotpnc5wc" path="res://Entities/Player/sword.gd" id="2_lu8i8"]
+[ext_resource type="Texture2D" uid="uid://bknqn7rjx786a" path="res://Assets/Textures/swordsman.png" id="2_tekja"]
+[ext_resource type="AudioStream" uid="uid://cu2nshenyfkag" path="res://Assets/SFX/Hit4.ogg" id="4_ap3xn"]
+[ext_resource type="AudioStream" uid="uid://dtl7qqp15hkbf" path="res://Assets/SFX/Hit1.ogg" id="5_iplt1"]
+[ext_resource type="AudioStream" uid="uid://cq5kkq6j6ky3e" path="res://Assets/SFX/Hit2.ogg" id="6_owvpp"]
+[ext_resource type="AudioStream" uid="uid://df60tvcyajd2q" path="res://Assets/SFX/Hit3.ogg" id="7_xr8lj"]
+[ext_resource type="AudioStream" uid="uid://c4wb1284fjb2w" path="res://Assets/SFX/Death1.ogg" id="8_r8fok"]
+[ext_resource type="AudioStream" uid="uid://dsxphoy5g1rn2" path="res://Assets/SFX/Death2.ogg" id="9_nhbkt"]
+[ext_resource type="AudioStream" uid="uid://cr67ei2stvujt" path="res://Assets/SFX/Death3.ogg" id="10_vskfa"]
+[ext_resource type="AudioStream" uid="uid://dbq6j1fv71k5i" path="res://Assets/SFX/Death4.ogg" id="11_pjcup"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gb1tc"]
+radius = 32.24903
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5c2io"]
+atlas = ExtResource("2_tekja")
+region = Rect2(462, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wf4l"]
+atlas = ExtResource("2_tekja")
+region = Rect2(476, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01a4e"]
+atlas = ExtResource("2_tekja")
+region = Rect2(490, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7a1se"]
+atlas = ExtResource("2_tekja")
+region = Rect2(504, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lub02"]
+atlas = ExtResource("2_tekja")
+region = Rect2(518, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1y6q"]
+atlas = ExtResource("2_tekja")
+region = Rect2(56, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ap3xn"]
+atlas = ExtResource("2_tekja")
+region = Rect2(70, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iplt1"]
+atlas = ExtResource("2_tekja")
+region = Rect2(84, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owvpp"]
+atlas = ExtResource("2_tekja")
+region = Rect2(98, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr8lj"]
+atlas = ExtResource("2_tekja")
+region = Rect2(112, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8fok"]
+atlas = ExtResource("2_tekja")
+region = Rect2(14, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhbkt"]
+atlas = ExtResource("2_tekja")
+region = Rect2(28, 0, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vskfa"]
+atlas = ExtResource("2_tekja")
+region = Rect2(42, 0, 14, 14)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pjcup"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5c2io")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wf4l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01a4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7a1se")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lub02")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1y6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ap3xn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iplt1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owvpp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr8lj")
+}],
+"loop": true,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8fok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhbkt")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vskfa")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tekja"]
+radius = 1.6666665
+height = 10.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0poeq"]
+random_pitch = 1.1
+streams_count = 4
+stream_0/stream = ExtResource("4_ap3xn")
+stream_1/stream = ExtResource("5_iplt1")
+stream_2/stream = ExtResource("6_owvpp")
+stream_3/stream = ExtResource("7_xr8lj")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ppdlg"]
+random_pitch = 1.1
+streams_count = 4
+stream_0/stream = ExtResource("8_r8fok")
+stream_1/stream = ExtResource("9_nhbkt")
+stream_2/stream = ExtResource("10_vskfa")
+stream_3/stream = ExtResource("11_pjcup")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ap3xn"]
+polygon = PackedVector2Array(-20, 30, -20, 20, 19, 20, 19, 30)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_3uyv8")
+
+[node name="HitBox" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_gb1tc")
+
+[node name="PlayerBody" type="Polygon2D" parent="."]
+
+[node name="Visual" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Character" type="AnimatedSprite2D" parent="Visual"]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_pjcup")
+animation = &"idle"
+
+[node name="Sword" type="Area2D" parent="Visual/Character"]
+unique_name_in_owner = true
+monitoring = false
+script = ExtResource("2_lu8i8")
+
+[node name="SwordHitBox" type="CollisionShape2D" parent="Visual/Character/Sword"]
+position = Vector2(5, -1.6666667)
+shape = SubResource("CapsuleShape2D_tekja")
+
+[node name="HitSfx" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_0poeq")
+
+[node name="HurtSfx" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_ppdlg")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_ap3xn")
+
+[connection signal="body_entered" from="Visual/Character/Sword" to="Visual/Character/Sword" method="_on_body_entered"]

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://6ogmlw6rbj7o"]
+
+[ext_resource type="Script" uid="uid://bagf4o08jqrcl" path="res://Views/main.gd" id="1_3njbj"]
+[ext_resource type="PackedScene" uid="uid://cntsp7tk6ky7y" path="res://Entities/Levels/level_1.tscn" id="2_s1q8p"]
+[ext_resource type="PackedScene" uid="uid://bp5ju8s74p7sk" path="res://Entities/winning_scene.tscn" id="3_gyjml"]
+[ext_resource type="AudioStream" uid="uid://dkr7gdq8jfi3a" path="res://Assets/Music/FightMusic.ogg" id="4_s1q8p"]
+
+[node name="Main" type="Node2D" groups=["main"]]
+script = ExtResource("1_3njbj")
+
+[node name="LevelContainer" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Level1" parent="LevelContainer" instance=ExtResource("2_s1q8p")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="WinningScene" parent="CanvasLayer" instance=ExtResource("3_gyjml")]
+unique_name_in_owner = true
+visible = false
+
+[node name="GameMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_s1q8p")
+volume_db = -12.0
+autoplay = true
